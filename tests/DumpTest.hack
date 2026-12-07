@@ -20,7 +20,7 @@ function dump_test(TestChain\Chain $chain)[]: TestChain\Chain {
     'shape_key_namer' => ($parent, $key)[] ==> {
       $const = '\\'.(string)MyClass::class.'::';
 
-      if ($parent === MyShape::class) {
+      if ($parent === 'HTL\\ExprDump\\Tests\\MyShape') {
         return dict<arraykey, string>[
           MyClass::SOME_CONSTANT => $const.'SOME_CONSTANT',
           MyClass::SOME_OTHER_CONSTANT => $const.'SOME_OTHER_CONSTANT',

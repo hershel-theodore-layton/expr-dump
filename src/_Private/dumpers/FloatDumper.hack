@@ -5,7 +5,14 @@ use namespace HH\Lib\{Math, Str};
 use const INF;
 
 final class FloatDumper implements UntypedDumper {
-  use BecomeAStrongRef, SingletonDumper;
+  use BecomeAStrongRef;
+
+  protected function __construct()[] {}
+
+  <<__Memoize>>
+  public static function instance()[]: UntypedDumper {
+    return new self();
+  }
 
   public function dump(mixed $value)[]: string {
     $value as float;

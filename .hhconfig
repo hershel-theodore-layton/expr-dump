@@ -6,3 +6,9 @@ hackfmt.tabs = false
 ; Basic configuration
 check_xhp_attribute = true
 enable_strict_string_concat_interp = true
+
+; Compatibility for <<__ShapeKey>> and <<__AllowUncheckedEnumValues>> in tests.
+; Remove the 2049 allowances and the corresponding HH_FIXME comments
+; when support for hhvm version 26.09.29 is removed.
+allowed_fixme_codes_strict = 2049
+allowed_decl_fixme_codes = 2049
