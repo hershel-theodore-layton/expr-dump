@@ -25,10 +25,11 @@ jobs:
           - "26.03.28"
           - "26.06.05"
           - "26.09.29"
+          - "26.12.07"
           - "beta"
     runs-on: ubuntu-24.04
     container:
-      image: ${{ startsWith(matrix.hhvm, '4') && format('hhvm/hhvm:{0}-latest', matrix.hhvm) || matrix.hhvm == 'beta' && 'hersheltheodorelayton/hhvm-full:beta' || format('ghcr.io/hershel-theodore-layton/hhvm-images/hhvm-full:{0}', matrix.hhvm) }}
+      image: ${{ startsWith(matrix.hhvm, '4') && format('hhvm/hhvm:{0}-latest', matrix.hhvm) || (matrix.hhvm == 'beta' || matrix.hhvm == '26.12.07') && format('hersheltheodorelayton/hhvm-full:{0}', matrix.hhvm) || format('ghcr.io/hershel-theodore-layton/hhvm-images/hhvm-full:{0}', matrix.hhvm) }}
     steps:
       - uses: actions/checkout@v7
       - name: Create branch for version alias
