@@ -1,4 +1,4 @@
-FROM hersheltheodorelayton/hhvm-full:26.12.07
+FROM hersheltheodorelayton/hhvm-full:26.12.14
 
 WORKDIR /mnt/project
 
