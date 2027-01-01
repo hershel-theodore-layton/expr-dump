@@ -17,8 +17,6 @@ jobs:
       fail-fast: false
       matrix:
         hhvm:
-          - "4.153"
-          - "4.168"
           - "25.6.0"
           - "25.7.0"
           - "25.11.0"
@@ -28,10 +26,10 @@ jobs:
           - "26.12.07"
           - "26.12.14"
           - "26.12.21"
-          - "beta"
+          - "26.12.28"
     runs-on: ubuntu-24.04
     container:
-      image: ${{ startsWith(matrix.hhvm, '4') && format('hhvm/hhvm:{0}-latest', matrix.hhvm) || matrix.hhvm == 'beta' && format('hersheltheodorelayton/hhvm-full:{0}', matrix.hhvm) || format('ghcr.io/hershel-theodore-layton/hhvm-images/hhvm-full:{0}', matrix.hhvm) }}
+      image: ghcr.io/hershel-theodore-layton/hhvm-images/hhvm-full:${{matrix.hhvm}}
     steps:
       - uses: actions/checkout@v7
       - name: Create branch for version alias
@@ -41,7 +39,6 @@ jobs:
       - uses: hershel-theodore-layton/actions/hack-lint-test@master
         with:
           hhvm: ${{matrix.hhvm}}
-          hhvm_flags: ${{ startsWith(matrix.hhvm, '4') && '-dhhvm.autoload.enabled=true -dhhvm.autoload.db.path=.var/facts.db' || '' }}
           lint_engine: pha-server
           test_engine: test-chain
           typecheck_engine: strict
