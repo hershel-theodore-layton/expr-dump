@@ -3,7 +3,6 @@ namespace HTL\ExprDump;
 
 use namespace HH;
 use namespace HH\Lib\Dict;
-use namespace HTL\HH4Shim;
 
 final class EnumDefinition {
   private function __construct(
@@ -12,7 +11,7 @@ final class EnumDefinition {
   )[] {}
 
   public static function create(HH\enumname<arraykey> $enum)[]: EnumDefinition {
-    $class = HH4Shim\classname_to_class($enum);
+    $class = HH\classname_to_class($enum);
     return new static($enum, Dict\flip($class::getValues()));
   }
 
